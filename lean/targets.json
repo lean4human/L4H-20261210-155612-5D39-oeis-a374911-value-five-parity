@@ -24,6 +24,30 @@
           "value": "这个问题考察由两个模幂余数决定的递推关系如何限制取给定值时的下标奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The base case gives value one at zero. At one, both remainders are zero and the two initial values sum to two. Both boundary indices remain in the universal statement.",
+        "correspondence": {
+          "conclusion": "The consequent is divisibility of the index by two, exactly the evenness asserted in the original question.",
+          "correspondence": "The frozen base branch and both power remainders agree with the OEIS heading and program. The universal implication agrees with the English question and the explicit Chinese divisibility test.",
+          "definitions": "The frozen natural-number sequence starts at one at index zero. At every positive index it adds the sequence values at two power remainders modulo the index.",
+          "hypotheses": "The frozen proposition assumes value five for an arbitrary natural index. Positivity governs the recursive equation because the index is the modulus in that branch.",
+          "reviewer": "site-review-850FqW4tasLo3SGxENqlkwvq6VdsJIn9kRbklUqMyds",
+          "scope": "The recording covers every natural index at value five. The source separately asks for positive-value surjectivity and the classification at value four. Its additional observation about multiples of five leaves the meaning of most open.",
+          "source_statement": "The second part of COMMENTS line 218 asks why all solutions at value five appear even. The source heading and program supply the sequence definition."
+        },
+        "dependencies": "The target imports Mathlib and uses Nat.mod_lt for recursion on the natural index. The Trureturing theorem enters through the separate solution and its equality of sequences.",
+        "domains": "Both inputs and sequence values are natural numbers starting at zero. The positive branch uses the natural powers of two and three and ordinary least nonnegative remainders.",
+        "evidence": {
+          "audit_sha256": "96f2a1bdffaa78202ba75127d025c5912f13749d3f96a5df388e0fde39503285",
+          "owner_pull_request": 1,
+          "proposal_sha256": "deb8b2e0c7faf5822a662adadc5df9c68f5c3c9dde8d936e5173c839c1675e47"
+        },
+        "nonvacuity": "The original COMMENTS list 20 at value five. At 20 the power remainders are 16 and 1, where the source gives respectively three and two.",
+        "preparer": "site-publication-b0199e55b5421960683649dd4aeb5e73bfca25e1",
+        "reviewer": "site-review-850FqW4tasLo3SGxENqlkwvq6VdsJIn9kRbklUqMyds",
+        "source_sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6",
+        "target_digest": "d1a8ae9a2598c66bf9670af93cba627381327c046ae4dbb5932c3d9a96a2b264"
+      },
       "source": {
         "authors": [
           "Bryle Morga"
@@ -34,7 +58,7 @@
         "revision": "b0199e55b5421960683649dd4aeb5e73bfca25e1",
         "sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1a8ae9a2598c66bf9670af93cba627381327c046ae4dbb5932c3d9a96a2b264"
     }
   }
