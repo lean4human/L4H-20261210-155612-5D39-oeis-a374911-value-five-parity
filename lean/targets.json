@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155612-5D39-oeis-a374911-value-five-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ be OEIS A374911, defined by $a(0)=1$ and\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\nIs every index $n\\in\\mathbb{N}$ with $a(n)=5$ even?",
+          "title": "Parity of indices with value five in OEIS A374911",
+          "value": "The question asks how a recurrence involving two modular powers constrains the parity of indices where the sequence takes a fixed value."
+        },
+        "zh": {
+          "statement": "设 $a:\\mathbb{N}\\to\\mathbb{N}$ 为 OEIS A374911 数列，定义为 $a(0)=1$，且\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\n对任意 $n\\in\\mathbb{N}$，若 $a(n)=5$，是否有 $2\\mid n$？",
+          "title": "OEIS A374911 中取值为五的下标是否都为偶数",
+          "value": "这个问题考察由两个模幂余数决定的递推关系如何限制取给定值时的下标奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bryle Morga"
+        ],
+        "locator": "A374911 (revision 26), COMMENTS, the question ending “all of them seem to be even. Why?”",
+        "path": "README.md",
+        "prior_credit": "Bryle Morga's OEIS entry poses the parity question. Trureturing proves the full implication in Theorem 1.1 of Parity of the Indices at Value Five in OEIS A374911, formalized as oeisA374911_valueFive_even.",
+        "revision": "b0199e55b5421960683649dd4aeb5e73bfca25e1",
+        "sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6"
+      },
+      "state": "preparing",
+      "target_digest": "d1a8ae9a2598c66bf9670af93cba627381327c046ae4dbb5932c3d9a96a2b264"
+    }
+  }
 }
