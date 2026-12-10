@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean’s natural domain contains zero, and the branch at that index produces the source’s first listed value.",
+      "clause": "natural-domain",
+      "conclusion": "The type of a374911Seq implements the source sequence as a natural-number-valued function on natural numbers.",
+      "definitions": "The typed function a374911Seq takes a natural index and returns a natural number, as the statement explicitly records.",
+      "dependencies": "Lean’s natural-number type supplies the domain and codomain. The recursive body returns one or a sum of natural values.",
+      "hypotheses": "For the sequence declaration, the input ranges freely over the natural numbers. The parity assumption occurs in the later proposition.",
+      "nonvacuity": "The source gives values at zero and one, so both example inputs lie in the stated function domain.",
+      "quantifiers": "The domain comprises every natural index, beginning at zero, as the heading and OEIS offset specify.",
+      "scope_and_credit": "Morga’s OEIS sequence supplies the domain convention and recurrence. The fixed Trureturing theorem concerns the parity implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch supplies the initial value directly, before either modular expression in the positive branch is used.",
+      "clause": "initial-value",
+      "conclusion": "Substitution of zero takes the initial branch, whose value is the natural number one.",
+      "definitions": "The branch test n = 0 and value one implement the heading and the zero case of the source program.",
+      "dependencies": "The initial branch relies only on natural-number equality and the literal one. The two recursive calls belong to the positive branch.",
+      "hypotheses": "The branch condition is equality of the index with zero, exactly the condition for the initial equation.",
+      "nonvacuity": "The natural index zero satisfies the branch condition, and COMMENTS lists zero for value one.",
+      "quantifiers": "The initial equation applies at the single index zero, within the total function on natural indices.",
+      "scope_and_credit": "The equation at zero comes from the OEIS heading and its Python definition, attributed to Morga’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, both remainders are zero and the recurrence yields two. At zero the preceding branch yields one.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "The positive branch is the sum of the sequence values at the two indicated arguments, with the powers evaluated before reduction.",
+      "definitions": "The two recursive arguments are the least nonnegative remainders of the powers of two and three, each with exponent n.",
+      "dependencies": "The decrease is witnessed for both recursive calls by Nat.mod_lt and positivity derived from the nonzero test.",
+      "hypotheses": "A positive natural modulus makes both remainders smaller than the current index, as Nat.mod_lt requires.",
+      "nonvacuity": "The recurring branch is used already at index one, and the original COMMENTS confirm the resulting value two.",
+      "quantifiers": "The recurrence applies at each natural index at least one. For naturals this is equivalent to the branch condition n ≠ 0.",
+      "scope_and_credit": "The OEIS heading and Python program supply this recurrence. The fixed upstream seq repeats the same zero guard and two remainder terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For modulus one the only remainder is zero. For index zero the initial branch supplies a value without applying recursion.",
+      "clause": "least-nonnegative-remainder",
+      "conclusion": "The argument of each recursive call is a natural remainder strictly smaller than n, as expressed by the termination proof.",
+      "definitions": "For a positive natural modulus, the Lean percent operator returns the least nonnegative remainder described in the frozen assumptions.",
+      "dependencies": "The target uses Nat.pos_of_ne_zero and Nat.mod_lt to justify decrease for both natural-number remainder expressions.",
+      "hypotheses": "The nonzero guard yields positivity of the modulus, which is the premise of the remainder bound used for each recursive call.",
+      "nonvacuity": "At the source example n equal to 20 the two remainders are 16 and 1. They both satisfy the strict decrease required by the definition.",
+      "quantifiers": "The remainder convention applies to each positive modulus. The two dividends in the recurrence are natural powers.",
+      "scope_and_credit": "The archived source uses ordinary modulo in its heading and its program. The frozen assumptions make that convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one remain in the quantifier. Their values one and two make the value-five antecedent false at those indices.",
+      "clause": "evenness-at-value-five",
+      "conclusion": "The implication concludes 2 ∣ n from value five. The English word even and the Chinese divisibility formula express that same direction.",
+      "definitions": "The antecedent refers to the natural-number sequence just defined by the OEIS recurrence. Divisibility by two expresses evenness.",
+      "dependencies": "The target uses the frozen sequence and natural divisibility. The separate solution rewrites the antecedent to upstream seq and applies the pinned full theorem.",
+      "hypotheses": "The sole proposition hypothesis is that the sequence value at the chosen index is five. The original phrase solutions to a(n) = 5 supplies it.",
+      "nonvacuity": "COMMENTS line 210 supplies 20 as a value-five index. The recorded recurrence at 20 refers to 16 and 1 with values three and two.",
+      "quantifiers": "The frozen quantifier ranges over every natural index n. The prose question uses every index and the Chinese uses an explicit universal phrase.",
+      "scope_and_credit": "Bryle Morga’s entry poses the parity question in COMMENTS line 218. Trureturing’s cited theorem proves it for the full natural domain. The other OEIS questions have their own source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "deb8b2e0c7faf5822a662adadc5df9c68f5c3c9dde8d936e5173c839c1675e47",
+  "repository": "lean4human/L4H-20261210-155612-5D39-oeis-a374911-value-five-parity",
+  "reviewer_operation": "site-review-850FqW4tasLo3SGxENqlkwvq6VdsJIn9kRbklUqMyds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A374911 revision 26 gives the zero value and both modular-power arguments in the heading and guarded program. The second observation in COMMENTS line 218 asks about evenness of every index attaining five, so the frozen target states the full quantified implication over natural indices. The explicit natural-number convention and positive recursive branch preserve the source’s zero offset. The same entry separately asks about positive-value surjectivity at line 200 and the value-four indices at line 220. The first observation in line 218 leaves “most” unspecified. The anchored clauses account for the sequence domain, zero case, recursive equation, remainder convention and complete parity implication.",
+  "source_digest": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6",
+  "target_id": "proposition"
+}

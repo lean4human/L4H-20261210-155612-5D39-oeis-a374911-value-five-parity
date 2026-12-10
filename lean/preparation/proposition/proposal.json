@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ be OEIS A374911",
+      "id": "natural-domain",
+      "lean_fragment": "def a374911Seq (n : ℕ) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "defined by $a(0)=1$",
+      "id": "initial-value",
+      "lean_fragment": "if hn : n = 0 then 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$",
+      "id": "positive-index-recurrence",
+      "lean_fragment": "if hn : n = 0 then 1 else a374911Seq (2 ^ n % n) + a374911Seq (3 ^ n % n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. For $n\\ge 1$, $x\\bmod n$ is the least nonnegative remainder of $x$ modulo $n$.",
+      "id": "least-nonnegative-remainder",
+      "lean_fragment": "termination_by n\ndecreasing_by\n  all_goals exact Nat.mod_lt _ (Nat.pos_of_ne_zero hn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every index $n\\in\\mathbb{N}$ with $a(n)=5$ even?",
+      "id": "evenness-at-value-five",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, a374911Seq n = 5 → 2 ∣ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0199e55b5421960683649dd4aeb5e73bfca25e1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the OEIS sequence on natural indices and states the evenness implication for its entire level set at five.",
+      "credit": "Bryle Morga’s OEIS A374911 entry presents the question. Trureturing’s Theorem 1.1 proves the full parity implication in oeisA374911_valueFive_even at the cited commit.",
+      "motivation": "The OEIS entry asks whether the modular-power recurrence forces every index attaining the value five to be even.",
+      "statement": "Let $a:\\mathbb{N}\\to\\mathbb{N}$ be OEIS A374911, defined by $a(0)=1$ and\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\nIs every index $n\\in\\mathbb{N}$ with $a(n)=5$ even?",
+      "title": "Parity of indices with value five in OEIS A374911"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出从零开始的原递推，并对每个取值为五的自然数下标陈述整除结论。",
+      "credit": "Bryle Morga 的 OEIS 条目提出偶性问题。Trureturing 定理 1.1 在所引固定提交中以 oeisA374911_valueFive_even 完整证明该蕴含。",
+      "motivation": "OEIS A374911 由两个模幂余数定义递推。原条目询问数列取值为五时，下标是否必为偶数。",
+      "statement": "设 $a:\\mathbb{N}\\to\\mathbb{N}$ 为 OEIS A374911 数列，定义为 $a(0)=1$，且\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\n对任意 $n\\in\\mathbb{N}$，若 $a(n)=5$，是否有 $2\\mid n$？",
+      "title": "OEIS A374911 中取值为五的下标是否都为偶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155612-5D39-oeis-a374911-value-five-parity",
+  "review_scope": {
+    "boundary_cases": "The base case gives value one at zero. At one, both remainders are zero and the two initial values sum to two. Both boundary indices remain in the universal statement.",
+    "correspondence": {
+      "conclusion": "The consequent is divisibility of the index by two, exactly the evenness asserted in the original question.",
+      "correspondence": "The frozen base branch and both power remainders agree with the OEIS heading and program. The universal implication agrees with the English question and the explicit Chinese divisibility test.",
+      "definitions": "The frozen natural-number sequence starts at one at index zero. At every positive index it adds the sequence values at two power remainders modulo the index.",
+      "hypotheses": "The frozen proposition assumes value five for an arbitrary natural index. Positivity governs the recursive equation because the index is the modulus in that branch.",
+      "reviewer": "site-review-850FqW4tasLo3SGxENqlkwvq6VdsJIn9kRbklUqMyds",
+      "scope": "The recording covers every natural index at value five. The source separately asks for positive-value surjectivity and the classification at value four. Its additional observation about multiples of five leaves the meaning of most open.",
+      "source_statement": "The second part of COMMENTS line 218 asks why all solutions at value five appear even. The source heading and program supply the sequence definition."
+    },
+    "dependencies": "The target imports Mathlib and uses Nat.mod_lt for recursion on the natural index. The Trureturing theorem enters through the separate solution and its equality of sequences.",
+    "domains": "Both inputs and sequence values are natural numbers starting at zero. The positive branch uses the natural powers of two and three and ordinary least nonnegative remainders.",
+    "nonvacuity": "The original COMMENTS list 20 at value five. At 20 the power remainders are 16 and 1, where the source gives respectively three and two.",
+    "preparer": "site-publication-b0199e55b5421960683649dd4aeb5e73bfca25e1",
+    "reviewer": "site-review-850FqW4tasLo3SGxENqlkwvq6VdsJIn9kRbklUqMyds",
+    "source_sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6",
+    "target_digest": "d1a8ae9a2598c66bf9670af93cba627381327c046ae4dbb5932c3d9a96a2b264"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bryle Morga"
+    ],
+    "locator": "A374911 (revision 26), COMMENTS, the question ending “all of them seem to be even. Why?”",
+    "path": "README.md",
+    "prior_credit": "Bryle Morga's OEIS entry poses the parity question. Trureturing proves the full implication in Theorem 1.1 of Parity of the Indices at Value Five in OEIS A374911, formalized as oeisA374911_valueFive_even.",
+    "revision": "b0199e55b5421960683649dd4aeb5e73bfca25e1",
+    "sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6"
+  },
+  "source_digest": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6",
+  "sources": {
+    "README.md": {
+      "sha256": "af05710da5f89f4629fabbf855eaa94b034f24c3379d88d3c3330006c120c9b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a374911Seq (n : ℕ) : ℕ :=\n  if hn : n = 0 then 1 else a374911Seq (2 ^ n % n) + a374911Seq (3 ^ n % n)\ntermination_by n\ndecreasing_by\n  all_goals exact Nat.mod_lt _ (Nat.pos_of_ne_zero hn)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, a374911Seq n = 5 → 2 ∣ n\n",
+    "state": "preparing",
+    "target_digest": "d1a8ae9a2598c66bf9670af93cba627381327c046ae4dbb5932c3d9a96a2b264"
+  },
+  "target_id": "proposition"
+}
